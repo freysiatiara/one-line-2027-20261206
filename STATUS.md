@@ -104,7 +104,8 @@ corrected pairwise; the pairwise decides, never a panel score.
 - main.py: stdlib only; resolves ENTRY_OUTPUT, else OUTPUT_DIR /
   MAKEFUN_OUTPUT_DIR, else /output/entry.txt; plain open/write + chmod 0644.
 - Grader-style check: copy read-only to a temp dir, run from a foreign cwd,
-  entry.txt byte-identical, mode 0644. (Run by the builder; result below.)
-- Preflight: python3 ~/workspace/makefun/preflight.py --slug
-  u-coral-puffin-64-5894-one-line-2027-20187d89 --repo-dir <repo> --repo
-  one-line-2027-20261206. (Result below.)
+  entry.txt byte-identical on rerun, mode 0644, 132 bytes / 132 chars.
+  OUTPUT_DIR fallback also verified. PASS (2026-12-06 ~07:15 WIB).
+- Preflight: 5 pass, 0 fail, 0 skip — FEE free, OPEN accepting, README matches
+  template (3 badges linked), SIZE 11,008 B, ABOUT homepage + topics OK.
+  Exit 0 (2026-12-06 ~07:16 WIB).
