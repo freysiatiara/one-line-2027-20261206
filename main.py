@@ -1,0 +1,38 @@
+"""One Line, 2027 — writes a single bold prediction sentence to entry.txt.
+
+Stdlib only. Resolves the output path as ENTRY_OUTPUT, else OUTPUT_DIR /
+MAKEFUN_OUTPUT_DIR, else /output/entry.txt. Writes with plain open/write
+and chmods the file 0644 (never tempfile.mkstemp: mode 0600 is rejected).
+"""
+
+import os
+
+ENTRY = (
+    "Bitcoin will pass $300,000 in 2027, not because it got safer, "
+    "but because the US Treasury started buying it to pay off its own debt."
+)
+
+
+def resolve_output_path():
+    path = os.environ.get("ENTRY_OUTPUT")
+    if path:
+        return path
+    for var in ("OUTPUT_DIR", "MAKEFUN_OUTPUT_DIR"):
+        directory = os.environ.get(var)
+        if directory:
+            return os.path.join(directory, "entry.txt")
+    return "/output/entry.txt"
+
+
+def main():
+    path = resolve_output_path()
+    directory = os.path.dirname(path)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(ENTRY)
+    os.chmod(path, 0o644)
+
+
+if __name__ == "__main__":
+    main()
