@@ -25,12 +25,17 @@ def resolve_output_path():
 
 
 def main():
+    sentence = ENTRY.strip()
+    if not 1 <= len(sentence) <= 200:
+        raise ValueError("entry must be 1-200 chars, got %d" % len(sentence))
+    if not sentence.endswith(".") or sentence.count(".") != 1:
+        raise ValueError("entry must end with exactly one terminal period")
     path = resolve_output_path()
     directory = os.path.dirname(path)
     if directory:
         os.makedirs(directory, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
+        f.write(sentence)
     os.chmod(path, 0o644)
 
 
